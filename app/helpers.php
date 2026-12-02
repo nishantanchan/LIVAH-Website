@@ -63,6 +63,30 @@ function setting(string $key, string $default = ''): string
     return Setting::get($key, $default);
 }
 
+/** Editable website text (admin → Website content), falling back to the default wording. */
+function content(string $key): string
+{
+    return App\Support\SiteContent::get($key);
+}
+
+/** @return string[] */
+function content_lines(string $key): array
+{
+    return App\Support\SiteContent::lines($key);
+}
+
+/** @return array<int, array{0: string, 1: string}> */
+function content_pairs(string $key): array
+{
+    return App\Support\SiteContent::pairs($key);
+}
+
+/** Escape text, then turn *words* into gold italics (<em>). Safe for any input. */
+function rich(?string $text): string
+{
+    return (string) preg_replace('/\*([^*\n]+)\*/', '<em>$1</em>', e($text));
+}
+
 function csrf_field(): string
 {
     return '<input type="hidden" name="_token" value="' . e(Csrf::token()) . '">';

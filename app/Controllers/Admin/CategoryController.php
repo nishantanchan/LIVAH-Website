@@ -75,10 +75,10 @@ final class CategoryController extends Controller
         $errors = $v->errors();
 
         $validParents = array_column(Category::parentOptions($id), 'id');
-        if ($data['parent_id'] !== null && !in_array($data['parent_id'], array_map('intval', $validParents), true)) {
+        if (isset($data['parent_id']) && !in_array($data['parent_id'], array_map('intval', $validParents), true)) {
             $errors['parent_id'] = 'Please choose a valid parent collection.';
         }
-        if ($id && $data['parent_id'] !== null && Category::hasChildren($id)) {
+        if ($id && isset($data['parent_id']) && Category::hasChildren($id)) {
             $errors['parent_id'] = 'This collection has sub-categories, so it must stay top-level.';
         }
         if ($errors) {

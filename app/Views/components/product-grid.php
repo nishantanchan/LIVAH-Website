@@ -1,5 +1,5 @@
-<?php /** Props: products. */ ?>
-<div class="product-grid" data-reveal-stagger>
+<?php /** Props: products, swipe (opt bool: a swipeable row on phones). */ ?>
+<div class="product-grid<?= !empty($swipe) ? ' product-grid--swipe' : '' ?>" data-reveal-stagger>
     <?php foreach ($products as $product): ?>
         <?php component('product-card', ['product' => $product]); ?>
     <?php endforeach; ?>

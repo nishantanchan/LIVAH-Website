@@ -79,7 +79,7 @@ final class EnquiryController extends Controller
 
         $this->view('pages/customize', [
             'title'        => 'Customise your product',
-            'description'  => 'Tell us what you need — sizes, finishes, branding and quantities — and our team will design and source it for your property.',
+            'description'  => content('bespoke_intro'),
             'product'      => $product,
             'projectTypes' => EnquiryService::PROJECT_TYPES,
         ]);

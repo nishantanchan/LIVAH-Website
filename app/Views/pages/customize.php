@@ -1,6 +1,6 @@
 <?php component('page-header', [
-    'eyebrow' => 'Bespoke',
-    'title'   => 'Customise your product',
+    'eyebrow' => content('bespoke_eyebrow'),
+    'title'   => content('bespoke_title'),
     'intro'   => $description,
     'crumbs'  => ['Customise' => null],
 ]); ?>
@@ -17,15 +17,11 @@
                     </div>
                 </div>
             <?php endif; ?>
-            <h2 class="contact__heading">What we can customise</h2>
+            <h2 class="contact__heading"><?= e(content('bespoke_list_title')) ?></h2>
             <ul class="tick-list">
-                <li>Dimensions, shapes and capacities</li>
-                <li>Materials, colours and finishes</li>
-                <li>Logos — engraved, embossed or printed</li>
-                <li>Packaging and in-room presentation</li>
-                <li>Entirely new products from your sketch</li>
+                <?php foreach (content_lines('bespoke_list') as $item): ?><li><?= e($item) ?></li><?php endforeach; ?>
             </ul>
-            <p class="form-note">Have drawings or reference images? Mention it in your message and we’ll reply with an email address to send them to.</p>
+            <p class="form-note"><?= e(content('bespoke_note')) ?></p>
         </aside>
 
         <form class="card" action="<?= e(url('customize')) ?>" method="post">
@@ -38,10 +34,10 @@
             <?php endif; ?>
             <?php component('enquiry-fields', [
                 'projectTypes'    => $projectTypes,
-                'messageLabel'    => 'Describe what you need (sizes, finishes, branding, quantities, timeline)',
+                'messageLabel'    => content('bespoke_message_label'),
                 'messageRequired' => true,
             ]); ?>
-            <button class="btn btn--primary btn--block" type="submit">Send customisation request</button>
+            <button class="btn btn--primary btn--block" type="submit"><?= e(content('bespoke_button')) ?></button>
         </form>
     </div>
 </section>

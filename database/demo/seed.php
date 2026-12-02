@@ -38,9 +38,13 @@ function category_id(string $slug): int
     return (int) Database::value('SELECT id FROM categories WHERE slug = ?', [$slug]);
 }
 
-// 1. Homepage hero
-if (Setting::get('hero_image') === '') {
-    Setting::set('hero_image', demo_image('hero'));
+// 1. Homepage slideshow: hero, hero-2, hero-3, hero-4
+// (the demo photos are always re-copied so updated versions replace old ones; real uploads are never touched)
+foreach (Setting::HERO_IMAGES as $n => $key) {
+    $path = demo_image($n === 0 ? 'hero' : 'hero-' . ($n + 1));
+    if (Setting::get($key) === '') {
+        Setting::set($key, $path);
+    }
 }
 
 // 2. Images for the 11 collections

@@ -14,6 +14,13 @@ final class Admin extends Model
         return Database::one('SELECT * FROM admins WHERE email = ?', [mb_strtolower(trim($email))]);
     }
 
+    /** Any existing password hash, used to keep failed sign-ins for unknown emails equally slow. */
+    public static function anyPasswordHash(): ?string
+    {
+        $hash = Database::value('SELECT password_hash FROM admins ORDER BY id LIMIT 1');
+        return is_string($hash) ? $hash : null;
+    }
+
     public static function count(): int
     {
         return (int) Database::value('SELECT COUNT(*) FROM admins');

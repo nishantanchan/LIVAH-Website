@@ -15,13 +15,25 @@ final class Setting
         'contact_phone'   => 'Phone number',
         'whatsapp_number' => 'WhatsApp number (digits with country code, e.g. 919876543210)',
         'contact_address' => 'Address',
-        'hero_title'      => 'Homepage headline',
-        'hero_subtitle'   => 'Homepage sub-headline',
         'instagram_url'   => 'Instagram URL',
         'linkedin_url'    => 'LinkedIn URL',
     ];
 
+    /** Homepage slideshow photos, in order (edited under Website content → Homepage). */
+    public const HERO_IMAGES = ['hero_image', 'hero_image_2', 'hero_image_3', 'hero_image_4'];
+
+    /** Used when a setting has never been filled in. */
+    public const DEFAULTS = [
+        'contact_email' => 'info@livahhospitality.com',
+    ];
+
     private static ?array $cache = null;
+
+    /** @return string[] upload paths of the hero slides that are set */
+    public static function heroImages(): array
+    {
+        return array_values(array_filter(array_map([self::class, 'get'], self::HERO_IMAGES)));
+    }
 
     public static function all(): array
     {
@@ -37,7 +49,10 @@ final class Setting
     public static function get(string $key, string $default = ''): string
     {
         $value = self::all()[$key] ?? '';
-        return $value !== '' ? $value : $default;
+        if ($value !== '') {
+            return $value;
+        }
+        return $default !== '' ? $default : (self::DEFAULTS[$key] ?? '');
     }
 
     public static function set(string $key, string $value): void

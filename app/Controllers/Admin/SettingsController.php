@@ -7,7 +7,6 @@ use App\Controllers\Controller;
 use App\Core\Auth;
 use App\Core\Response;
 use App\Core\Session;
-use App\Core\Uploader;
 use App\Core\Validator;
 use App\Models\Admin;
 use App\Models\Setting;
@@ -20,8 +19,6 @@ final class SettingsController extends Controller
         'contact_phone'   => 'phone|max:25',
         'whatsapp_number' => 'digits|max:15',
         'contact_address' => 'max:300',
-        'hero_title'      => 'max:120',
-        'hero_subtitle'   => 'max:300',
         'instagram_url'   => 'url|max:300',
         'linkedin_url'    => 'url|max:300',
     ];
@@ -43,17 +40,6 @@ final class SettingsController extends Controller
         }
         foreach ($v->validated() as $key => $value) {
             Setting::set($key, (string) $value);
-        }
-
-        $upload = Uploader::files('hero_image')[0] ?? null;
-        if ($upload) {
-            try {
-                $old = Setting::get('hero_image');
-                Setting::set('hero_image', Uploader::image($upload, 'site'));
-                Uploader::delete($old);
-            } catch (\RuntimeException $e) {
-                Response::withErrors(['hero_image' => $e->getMessage()], 'admin/settings');
-            }
         }
 
         Session::flash('success', 'Settings saved.');
@@ -80,6 +66,7 @@ final class SettingsController extends Controller
         }
 
         Admin::updatePassword((int) $admin['id'], $new);
+        Session::regenerate(); // a fresh session id, so an old stolen cookie stops working
         Session::flash('success', 'Password changed.');
         Response::redirect('admin/settings');
     }

@@ -131,3 +131,9 @@ body.auth { display: grid; place-items: center; min-height: 100vh; padding: 1.25
     .detail-grid { grid-template-columns: 1fr 300px; }
     .image-grid { grid-template-columns: repeat(6, 1fr); }
 }
+
+/* Website content editor */
+.form > .panel { margin-bottom: 1.25rem; }
+.form__actions--sticky { position: sticky; bottom: 0; z-index: 5; padding: 1rem; background: var(--white); border: 1px solid var(--line); box-shadow: 0 -6px 18px rgba(30, 50, 80, .06); }
+.form-grid .field-image { grid-column: 1 / -1; }
+.form > .panel .field--textarea { grid-column: 1 / -1; }

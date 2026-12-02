@@ -1,9 +1,9 @@
-/* LIVAH public site: header, mobile navigation, scroll animations, counters, quantity steppers, gallery and lightbox. */
+/* LIVAH public site: header, mobile navigation, quantity steppers, gallery and lightbox.
+   Scroll animations live in motion.js. */
 (() => {
     'use strict';
 
     const body = document.body;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* Header: frosted once scrolled, hidden while scrolling down, back as soon as you scroll up */
     let lastY = window.scrollY;
@@ -23,67 +23,26 @@
             body.classList.toggle('nav-open', open);
             toggle.setAttribute('aria-expanded', String(open));
             toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            document.dispatchEvent(new CustomEvent('nav:toggle', { detail: open }));
         };
         toggle.addEventListener('click', () => setOpen(!body.classList.contains('nav-open')));
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
         window.matchMedia('(min-width: 960px)').addEventListener('change', () => setOpen(false));
     }
 
-    /* Counters count up from zero when they come into view */
-    const countUp = (el) => {
-        const target = Number(el.dataset.count) || 0;
-        const start = performance.now();
-        const duration = 1600;
-        const frame = (now) => {
-            const t = Math.min(1, (now - start) / duration);
-            el.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
-            if (t < 1) requestAnimationFrame(frame);
+    /* Homepage slideshow: a new photo every 10 seconds (not for visitors who prefer reduced motion) */
+    const slides = [...document.querySelectorAll('[data-hero-slide]')];
+    if (slides.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let currentSlide = 0;
+        const next = () => {
+            if (!document.hidden) {
+                slides[currentSlide].classList.remove('is-active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('is-active');
+            }
+            setTimeout(next, 10000);
         };
-        requestAnimationFrame(frame);
-    };
-
-    /* Scroll reveal. Only elements below the fold are hidden, so nothing flickers on load and
-       everything stays visible without JavaScript. */
-    if ('IntersectionObserver' in window && !reduceMotion) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                const el = entry.target;
-                el.classList.add('is-visible');
-                el.querySelectorAll('[data-count]').forEach(countUp);
-                observer.unobserve(el);
-            });
-        }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-
-        const belowFold = (el) => el.getBoundingClientRect().top > window.innerHeight * 0.92;
-        const watch = (el, delay = 0) => {
-            el.classList.add('reveal');
-            if (delay) el.style.setProperty('--d', `${delay}ms`);
-            observer.observe(el);
-        };
-
-        document.querySelectorAll('[data-reveal]').forEach((el) => { if (belowFold(el)) watch(el); });
-        document.querySelectorAll('[data-reveal-stagger]').forEach((group) => {
-            if (!belowFold(group)) return;
-            group.classList.add('is-pending');
-            observer.observe(group);
-            [...group.children].forEach((child, i) => watch(child, (i % 4) * 110));
-        });
-    }
-
-    /* Gentle parallax on the hero photo */
-    const parallax = document.querySelector('[data-parallax]');
-    if (parallax && !reduceMotion) {
-        let ticking = false;
-        window.addEventListener('scroll', () => {
-            if (ticking) return;
-            ticking = true;
-            requestAnimationFrame(() => {
-                const y = Math.min(window.scrollY, window.innerHeight);
-                parallax.style.transform = `translate3d(0, ${y * 0.25}px, 0)`;
-                ticking = false;
-            });
-        }, { passive: true });
+        setTimeout(next, 13000); // the first photo also covers the ~3 s logo intro
     }
 
     /* Quantity steppers */
@@ -98,6 +57,123 @@
                 input.dispatchEvent(new Event('change', { bubbles: true }));
             });
         });
+    });
+
+    /* Phone fields: turn the plain country-code <select> into a searchable list (flag, country, +code) */
+    document.querySelectorAll('[data-country-select]').forEach((select, n) => {
+        const make = (tag, className, attrs = {}) => {
+            const node = document.createElement(tag);
+            if (className) node.className = className;
+            Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+            return node;
+        };
+        const placeholder = select.querySelector('option[value=""]')?.textContent || 'Select country';
+        const countries = [...select.options].filter((o) => o.value).map((o) => ({
+            value: o.value, flag: o.dataset.flag, name: o.dataset.name, code: o.dataset.code,
+            search: `${o.dataset.name} ${o.value}`.toLowerCase(),
+        }));
+        const listId = `country-list-${n}`;
+
+        const picker = make('div', 'country-picker');
+        const button = make('button', 'country-picker__button', { type: 'button', 'aria-haspopup': 'listbox', 'aria-expanded': 'false' });
+        const flag = make('span', 'country-picker__flag', { 'aria-hidden': 'true' });
+        const code = make('span', 'country-picker__code');
+        button.append(flag, code);
+        const panel = make('div', 'country-picker__panel', { 'data-lenis-prevent': '' });
+        panel.hidden = true;
+        const search = make('input', 'country-picker__search', {
+            type: 'search', placeholder: 'Search country or code', 'aria-label': 'Search country or code',
+            role: 'combobox', 'aria-controls': listId, 'aria-expanded': 'true', 'aria-autocomplete': 'list', autocomplete: 'off',
+        });
+        const list = make('ul', 'country-picker__list', { id: listId, role: 'listbox', 'aria-label': 'Countries' });
+        panel.append(search, list);
+        picker.append(button, panel);
+        select.before(picker);
+        select.classList.add('visually-hidden');
+        select.tabIndex = -1;
+        select.setAttribute('aria-hidden', 'true');
+
+        let shown = [];
+        let active = 0;
+        const showSelected = () => {
+            const c = countries.find((x) => x.value === select.value);
+            flag.textContent = c ? c.flag : '';
+            flag.hidden = !c;
+            code.textContent = c ? c.code : placeholder;
+            button.classList.toggle('is-empty', !c);
+            button.setAttribute('aria-label', c ? `Country code: ${c.name} ${c.code}` : placeholder);
+        };
+        const highlight = (i) => {
+            const items = list.children;
+            if (!shown.length) return;
+            active = (i + shown.length) % shown.length;
+            [...items].forEach((li, j) => li.classList.toggle('is-active', j === active));
+            search.setAttribute('aria-activedescendant', items[active].id);
+            items[active].scrollIntoView({ block: 'nearest' });
+        };
+        const render = () => {
+            const q = search.value.trim().toLowerCase().replace(/^\+/, '');
+            const byCode = /^\d+$/.test(q);
+            shown = countries.filter((c) => !q || (byCode ? c.code.slice(1).startsWith(q) : c.search.includes(q)));
+            if (q && !byCode) {
+                // Names that start with the search come first: "ind" → India before British Indian Ocean Territory
+                const starts = (c) => (c.name.toLowerCase().startsWith(q) || c.value.toLowerCase() === q ? 0 : 1);
+                shown.sort((x, y) => starts(x) - starts(y));
+            }
+            list.replaceChildren(...shown.map((c, j) => {
+                const li = make('li', 'country-picker__option', { role: 'option', id: `${listId}-${c.value}`, 'aria-selected': String(c.value === select.value) });
+                const f = make('span', 'country-picker__flag', { 'aria-hidden': 'true' }); f.textContent = c.flag;
+                const name = make('span', 'country-picker__name'); name.textContent = c.name;
+                const dial = make('span', 'country-picker__dial'); dial.textContent = c.code;
+                li.append(f, name, dial);
+                li.addEventListener('mousedown', (e) => e.preventDefault());
+                li.addEventListener('click', () => choose(c.value));
+                li.addEventListener('mousemove', () => { if (active !== j) highlight(j); });
+                return li;
+            }));
+            if (!shown.length) {
+                const empty = make('li', 'country-picker__empty'); empty.textContent = 'No country found';
+                list.append(empty);
+                search.removeAttribute('aria-activedescendant');
+                return;
+            }
+            highlight(Math.max(0, shown.findIndex((c) => c.value === select.value)));
+        };
+        const open = () => {
+            panel.hidden = false;
+            button.setAttribute('aria-expanded', 'true');
+            picker.classList.add('is-open');
+            search.value = '';
+            render();
+            search.focus();
+        };
+        const close = (focusButton = true) => {
+            if (panel.hidden) return;
+            panel.hidden = true;
+            button.setAttribute('aria-expanded', 'false');
+            picker.classList.remove('is-open');
+            if (focusButton) button.focus();
+        };
+        const choose = (value) => {
+            select.value = value;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+            showSelected();
+            close(false);
+            document.getElementById(select.id.replace('-country', ''))?.focus();
+        };
+
+        button.addEventListener('click', () => (panel.hidden ? open() : close()));
+        button.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); open(); } });
+        search.addEventListener('input', render);
+        search.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown') { e.preventDefault(); highlight(active + 1); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); highlight(active - 1); }
+            else if (e.key === 'Enter') { e.preventDefault(); if (shown[active]) choose(shown[active].value); }
+            else if (e.key === 'Escape') { e.preventDefault(); close(); }
+            else if (e.key === 'Tab') close(false);
+        });
+        document.addEventListener('click', (e) => { if (!picker.contains(e.target)) close(false); });
+        showSelected();
     });
 
     /* Product gallery + lightbox */

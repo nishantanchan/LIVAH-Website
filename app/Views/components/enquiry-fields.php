@@ -5,7 +5,7 @@
     <?php component('field', ['name' => 'name', 'label' => 'Full name', 'required' => true, 'attrs' => ['autocomplete' => 'name', 'maxlength' => 120]]); ?>
     <?php component('field', ['name' => 'company', 'label' => 'Company / property', 'attrs' => ['autocomplete' => 'organization', 'maxlength' => 150]]); ?>
     <?php component('field', ['name' => 'email', 'label' => 'Email', 'type' => 'email', 'required' => true, 'attrs' => ['autocomplete' => 'email', 'maxlength' => 190]]); ?>
-    <?php component('field', ['name' => 'phone', 'label' => 'Phone', 'type' => 'tel', 'placeholder' => '+91', 'attrs' => ['autocomplete' => 'tel', 'maxlength' => 25]]); ?>
+    <?php component('phone-field'); ?>
     <?php component('field', ['name' => 'project_type', 'label' => 'Project type', 'type' => 'select', 'options' => ['' => 'Select…'] + array_combine($projectTypes, $projectTypes)]); ?>
 </div>
 <?php component('field', [

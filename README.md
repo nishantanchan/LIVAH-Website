@@ -2,7 +2,7 @@
 
 Product showcase and enquiry website for LIVAH Hospitality Solutions LLP (FF&E, OS&E and bespoke hospitality products), with an admin panel for managing products, categories, enquiries and site content.
 
-Visitors browse collections → sub-categories → products, add products with quantities to an **enquiry list**, and send it. There is no online payment: every enquiry is emailed to the LIVAH team (Reply-To is the customer, so you answer straight from Outlook) and saved in the admin panel. A **Customise your product** button appears on every page.
+Visitors browse collections → sub-categories → products, add products with quantities to an **enquiry list**, and send it. There is no online payment: every enquiry is emailed to the LIVAH team (Reply-To is the customer, so you answer straight from Outlook) and saved in the admin panel. Every product page has a **Customise this product** button, and the **Bespoke** page takes general custom requests.
 
 **Stack:** PHP 8.1+ and MySQL/MariaDB, with no framework, no Composer and no build step. It runs on Hostinger shared hosting as-is.
 

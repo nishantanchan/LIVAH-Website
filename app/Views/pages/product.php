@@ -88,13 +88,13 @@ $minQty = max(1, (int) $product['min_quantity']);
     <section class="section section--tint">
         <div class="container">
             <?php component('section-heading', ['title' => 'You may also like', 'link' => $category ? ['View all', 'collections/' . $category['slug']] : null]); ?>
-            <?php component('product-grid', ['products' => $related]); ?>
+            <?php component('product-grid', ['products' => $related, 'swipe' => true]); ?>
         </div>
     </section>
 <?php endif; ?>
 
 <?php if ($images): ?>
-    <dialog class="lightbox" data-lightbox aria-label="<?= e($product['name']) ?> images">
+    <dialog class="lightbox" data-lightbox data-lenis-prevent aria-label="<?= e($product['name']) ?> images">
         <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close"><?php component('icon', ['name' => 'close']); ?></button>
         <?php if (count($images) > 1): ?>
             <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-step="-1" aria-label="Previous image"><?php component('icon', ['name' => 'chevron']); ?></button>

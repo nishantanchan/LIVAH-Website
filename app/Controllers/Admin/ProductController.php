@@ -109,7 +109,7 @@ final class ProductController extends Controller
         $data = $v->validated();
         $errors = $v->errors();
 
-        if ($data['category_id'] !== null && !Category::find($data['category_id'])) {
+        if (isset($data['category_id']) && !Category::find($data['category_id'])) {
             $errors['category_id'] = 'Please choose a valid category.';
         }
 

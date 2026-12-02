@@ -9,13 +9,16 @@ final class Auth
 {
     private const SESSION_KEY = 'admin_id';
     private const IDLE_TIMEOUT = 7200; // seconds
+    /** Valid bcrypt hash of a random string, only used when no admin account exists yet. */
+    private const DUMMY_HASH = '$2y$12$kRfpQmPxHpJGNNC.QkLns.6FS3stUty85MdunIrtGtGKLi2B48i6i';
 
     public static function attempt(string $email, string $password): bool
     {
         $admin = Admin::findByEmail($email);
 
-        // Verify against a dummy hash when the user does not exist, so timing does not reveal valid emails.
-        $hash = $admin['password_hash'] ?? '$2y$10$usesomesillystringforsaltuJqWkC4Oeg4oVfWxkbN0cvcTvYqTe';
+        // When the email is unknown, still check the password against a real hash (same algorithm and cost),
+        // so the response time does not reveal which emails have an account.
+        $hash = $admin['password_hash'] ?? Admin::anyPasswordHash() ?? self::DUMMY_HASH;
         if (!password_verify($password, $hash) || !$admin) {
             return false;
         }

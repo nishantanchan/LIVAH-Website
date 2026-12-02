@@ -1,51 +1,54 @@
 <?php
+$aboutImages = array_values(array_filter([setting('about_image_1'), setting('about_image_2')])) ?: $showcase;
 component('page-header', [
-    'eyebrow' => 'About LIVAH',
-    'title'   => 'Everything your hospitality project needs',
-    'intro'   => 'LIVAH Hospitality Solutions LLP delivers comprehensive FF&E and OS&E solutions for hotels, resorts, restaurants and hospitality spaces.',
+    'eyebrow' => content('about_eyebrow'),
+    'title'   => content('about_title'),
+    'intro'   => content('about_intro'),
     'crumbs'  => ['About' => null],
 ]);
 ?>
 <section class="section section--flush-top">
     <div class="container split">
         <div class="split__media">
-            <?php component('image-stack', ['images' => $showcase, 'badge' => 'FF&E · OS&E · Project delivery · ']); ?>
+            <?php component('image-stack', ['images' => $aboutImages, 'badge' => content('about_badge')]); ?>
         </div>
         <div class="split__body prose" data-reveal>
-            <h2 class="section-heading__title">One partner, from concept to <em>completion</em></h2>
-            <p>From sourcing and procurement to logistics, installation and project handover, we bring products and services together under one coordinated approach — so owners, operators and designers deal with a single, accountable team.</p>
-            <p>We work with a trusted network of manufacturers to supply both ready ranges and fully bespoke pieces, matched to your brand standards, budget and opening date.</p>
-            <div class="stat-row">
-                <div><strong>FF&amp;E</strong><span>Furniture, fixtures &amp; equipment</span></div>
-                <div><strong>OS&amp;E</strong><span>Operating supplies &amp; equipment</span></div>
-            </div>
+            <h2 class="section-heading__title"><?= rich(content('about_story_title')) ?></h2>
+            <?= paragraphs(content('about_story_text')) ?>
+            <?php if ($highlights = content_pairs('about_highlights')): ?>
+                <div class="stat-row">
+                    <?php foreach ($highlights as [$name, $text]): ?>
+                        <div><strong><?= e($name) ?></strong><span><?= e($text) ?></span></div>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
         </div>
     </div>
 </section>
 
 <section class="section section--tint">
     <div class="container">
-        <?php component('section-heading', ['eyebrow' => 'Who we serve', 'title' => 'Our', 'accent' => 'sectors']); ?>
+        <?php component('section-heading', ['eyebrow' => content('about_sectors_eyebrow'), 'title' => content('about_sectors_title')]); ?>
         <?php component('sector-cards'); ?>
     </div>
 </section>
 
 <section class="section section--navy section--pattern">
     <div class="container">
-        <?php component('section-heading', ['eyebrow' => 'What we do', 'title' => 'Our', 'accent' => 'services']); ?>
+        <?php component('section-heading', ['eyebrow' => content('about_services_eyebrow'), 'title' => content('about_services_title')]); ?>
         <?php component('service-list'); ?>
     </div>
 </section>
 
 <section class="section">
     <div class="container">
-        <?php component('section-heading', ['eyebrow' => 'Our approach', 'title' => 'How we', 'accent' => 'work', 'center' => true]); ?>
+        <?php component('section-heading', ['eyebrow' => content('about_steps_eyebrow'), 'title' => content('about_steps_title'), 'center' => true]); ?>
         <?php component('process-steps'); ?>
     </div>
 </section>
 
 <?php component('cta-band', [
-    'title'   => 'Let’s talk about your project',
-    'text'    => 'Share your brief and we’ll come back with ideas, samples and a proposal.',
-    'primary' => ['Contact us', 'contact'],
+    'title'   => content('about_cta_title'),
+    'text'    => content('about_cta_text'),
+    'primary' => [content('about_cta_button'), 'contact'],
 ]); ?>

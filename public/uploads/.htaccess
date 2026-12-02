@@ -2,9 +2,17 @@
 Options -Indexes -ExecCGI
 RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phar
 RemoveType .php .phtml .php3 .php4 .php5 .php7 .php8 .phar
-<FilesMatch "\.(?i:php\d?|phtml|phar|cgi|pl|py|sh|html?|svg|js)$">
-    Require all denied
-</FilesMatch>
 <IfModule mod_php.c>
     php_flag engine off
+</IfModule>
+
+# Allow-list: only serve image files. Everything else (scripts, HTML, SVG, dotfiles...) is refused.
+Require all denied
+<FilesMatch "^[^.][^/]*\.(?i:jpe?g|png|webp)$">
+    Require all granted
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set Content-Security-Policy "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox"
 </IfModule>

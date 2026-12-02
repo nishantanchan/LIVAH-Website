@@ -9,6 +9,7 @@ use App\Core\Response;
 use App\Core\Validator;
 use App\Core\View;
 use App\Models\Enquiry;
+use App\Support\Countries;
 
 /**
  * One place that handles every customer form (product enquiry, customisation, contact):
@@ -23,7 +24,7 @@ final class EnquiryService
         'name'         => 'required|max:120',
         'company'      => 'max:150',
         'email'        => 'required|email|max:190',
-        'phone'        => 'phone|max:25',
+        'phone'        => 'phone|max:19',
         'project_type' => 'max:60',
         'message'      => 'max:5000',
     ];
@@ -54,16 +55,31 @@ final class EnquiryService
         }
 
         $v = Validator::make($_POST, $rules, ['project_type' => 'Project type']);
-        if ($v->fails()) {
-            Response::withErrors($v->errors());
+        $country = is_string($_POST['phone_country'] ?? null) ? $_POST['phone_country'] : Countries::DEFAULT;
+        $errors = $v->errors();
+        if (!isset(Countries::LIST[$country])) {
+            $errors['phone'] = 'Please choose a valid country code.';
+        }
+        if ($errors) {
+            Response::withErrors($errors);
         }
 
         RateLimiter::hit(self::RATE_BUCKET);
         $data = $v->validated() + ['type' => $type];
+        $data['phone'] = self::internationalPhone($country, $data['phone']);
         $id = Enquiry::store($data, $items);
 
         self::notify($id, $data, $items);
         return $id;
+    }
+
+    /** "+91 98765 43210". A number typed with its own +code is kept as it is. */
+    private static function internationalPhone(string $country, string $number): string
+    {
+        if ($number === '' || str_starts_with($number, '+')) {
+            return $number;
+        }
+        return Countries::dial($country) . ' ' . $number;
     }
 
     private static function notify(int $id, array $data, array $items): void

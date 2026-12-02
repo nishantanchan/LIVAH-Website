@@ -61,6 +61,10 @@ $router->get('/admin/enquiries/{id}', [Admin\EnquiryController::class, 'show'], 
 $router->post('/admin/enquiries/{id}/status', [Admin\EnquiryController::class, 'status'], $auth);
 $router->post('/admin/enquiries/{id}/delete', [Admin\EnquiryController::class, 'destroy'], $auth);
 
+$router->get('/admin/content', [Admin\ContentController::class, 'index'], $auth);
+$router->get('/admin/content/{slug}', [Admin\ContentController::class, 'edit'], $auth);
+$router->post('/admin/content/{slug}', [Admin\ContentController::class, 'update'], $auth);
+
 $router->get('/admin/settings', [Admin\SettingsController::class, 'edit'], $auth);
 $router->post('/admin/settings', [Admin\SettingsController::class, 'update'], $auth);
 $router->post('/admin/settings/password', [Admin\SettingsController::class, 'password'], $auth);

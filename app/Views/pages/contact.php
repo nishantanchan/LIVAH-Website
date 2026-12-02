@@ -5,9 +5,9 @@ $whatsapp = setting('whatsapp_number');
 $address = setting('contact_address');
 
 component('page-header', [
-    'eyebrow' => 'Contact',
-    'title'   => 'Start a conversation',
-    'intro'   => 'Tell us about your property and project. We’ll get back to you within one business day.',
+    'eyebrow' => content('contact_eyebrow'),
+    'title'   => content('contact_title'),
+    'intro'   => content('contact_intro'),
     'crumbs'  => ['Contact' => null],
 ]);
 ?>
@@ -26,12 +26,12 @@ component('page-header', [
             <?php if ($address): ?>
                 <div class="contact__item"><?php component('icon', ['name' => 'pin']); ?><div><h2>Office</h2><p><?= e($address) ?></p></div></div>
             <?php endif; ?>
-            <div class="contact__item"><?php component('icon', ['name' => 'edit']); ?><div><h2>Need something custom?</h2><a href="<?= e(url('customize')) ?>">Use our customisation form</a></div></div>
+            <div class="contact__item"><?php component('icon', ['name' => 'edit']); ?><div><h2><?= e(content('contact_custom_title')) ?></h2><a href="<?= e(url('customize')) ?>"><?= e(content('contact_custom_link')) ?></a></div></div>
         </aside>
 
         <form class="card" action="<?= e(url('contact')) ?>" method="post">
-            <?php component('enquiry-fields', ['projectTypes' => $projectTypes, 'messageLabel' => 'How can we help?', 'messageRequired' => true]); ?>
-            <button class="btn btn--primary btn--block" type="submit">Send message</button>
+            <?php component('enquiry-fields', ['projectTypes' => $projectTypes, 'messageLabel' => content('contact_message_label'), 'messageRequired' => true]); ?>
+            <button class="btn btn--primary btn--block" type="submit"><?= e(content('contact_button')) ?></button>
         </form>
     </div>
 </section>

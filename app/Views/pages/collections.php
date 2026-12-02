@@ -1,7 +1,7 @@
 <?php component('page-header', [
-    'eyebrow' => 'Our collections',
-    'title'   => 'Collections',
-    'intro'   => 'Explore our range by area of your property. Select a collection to see its product types.',
+    'eyebrow' => content('collections_eyebrow'),
+    'title'   => content('collections_title'),
+    'intro'   => content('collections_intro'),
     'crumbs'  => ['Collections' => null],
 ]); ?>
 <section class="section section--flush-top">

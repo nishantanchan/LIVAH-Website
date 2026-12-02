@@ -2,7 +2,7 @@
 /** Shared <head> contents. Props: title (opt), description (opt), ogImage (opt), css, robots (opt). */
 $siteName = (string) config('app.name');
 $pageTitle = !empty($title) ? $title . ' | LIVAH' : $siteName . ' | FF&E & OS&E';
-$metaDescription = !empty($description) ? $description : 'LIVAH Hospitality Solutions LLP sources, customises and delivers FF&E and OS&E for hotels, resorts and restaurants.';
+$metaDescription = !empty($description) ? $description : content('seo_description');
 ?>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

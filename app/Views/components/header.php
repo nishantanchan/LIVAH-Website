@@ -16,7 +16,7 @@ $basketCount = EnquiryBasket::count();
             <img class="brand__logo" src="<?= e(asset('img/logo.webp')) ?>" alt="LIVAH" width="519" height="607">
         </a>
 
-        <nav class="site-nav" id="site-nav" aria-label="Main" data-nav>
+        <nav class="site-nav" id="site-nav" aria-label="Main" data-nav data-lenis-prevent>
             <ul class="site-nav__list">
                 <?php foreach ($links as $path => $label): ?>
                     <li><a class="site-nav__link<?= is_active_path($path) ? ' is-active' : '' ?>" href="<?= e(url($path)) ?>"<?= is_active_path($path) ? ' aria-current="page"' : '' ?>><?= e($label) ?></a></li>

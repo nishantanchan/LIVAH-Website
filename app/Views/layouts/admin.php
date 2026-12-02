@@ -10,6 +10,7 @@ $menu = [
     ['/admin/enquiries', 'Enquiries', 'inbox'],
     ['/admin/products', 'Products', 'box'],
     ['/admin/categories', 'Categories', 'grid'],
+    ['/admin/content', 'Website content', 'edit'],
     ['/admin/settings', 'Settings', 'settings'],
 ];
 $path = current_path();

@@ -1,6 +1,21 @@
 Options -Indexes
 RewriteEngine On
 
+# Never serve hidden files such as .htaccess, .DS_Store or .gitkeep.
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Headers for files Apache serves directly (CSS, JS, images); PHP pages set their own in index.php.
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Someone typed /public/... directly: redirect to the normal address so the folder stays hidden.
+RewriteCond %{THE_REQUEST} \s/public/([^\s?]*) [NC]
+RewriteRule ^ /%1 [L,R=301]
+
 # Serve real files directly, everything else goes to the front controller.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^ index.php [L,QSA]

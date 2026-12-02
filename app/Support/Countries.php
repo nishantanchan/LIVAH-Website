@@ -6,8 +6,6 @@ namespace App\Support;
 /** Countries with their international dialling codes, for the phone fields. */
 final class Countries
 {
-    public const DEFAULT = 'IN';
-
     /** ISO code => [name, dialling code] */
     public const LIST = [
         'AF' => ['Afghanistan', '93'], 'AL' => ['Albania', '355'], 'DZ' => ['Algeria', '213'], 'AS' => ['American Samoa', '1684'],

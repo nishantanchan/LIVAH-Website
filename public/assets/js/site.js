@@ -67,7 +67,8 @@
             Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
             return node;
         };
-        const countries = [...select.options].map((o) => ({
+        const placeholder = select.querySelector('option[value=""]')?.textContent || 'Select country';
+        const countries = [...select.options].filter((o) => o.value).map((o) => ({
             value: o.value, flag: o.dataset.flag, name: o.dataset.name, code: o.dataset.code,
             search: `${o.dataset.name} ${o.value}`.toLowerCase(),
         }));
@@ -95,10 +96,12 @@
         let shown = [];
         let active = 0;
         const showSelected = () => {
-            const c = countries.find((x) => x.value === select.value) || countries[0];
-            flag.textContent = c.flag;
-            code.textContent = c.code;
-            button.setAttribute('aria-label', `Country code: ${c.name} ${c.code}`);
+            const c = countries.find((x) => x.value === select.value);
+            flag.textContent = c ? c.flag : '';
+            flag.hidden = !c;
+            code.textContent = c ? c.code : placeholder;
+            button.classList.toggle('is-empty', !c);
+            button.setAttribute('aria-label', c ? `Country code: ${c.name} ${c.code}` : placeholder);
         };
         const highlight = (i) => {
             const items = list.children;
@@ -112,6 +115,11 @@
             const q = search.value.trim().toLowerCase().replace(/^\+/, '');
             const byCode = /^\d+$/.test(q);
             shown = countries.filter((c) => !q || (byCode ? c.code.slice(1).startsWith(q) : c.search.includes(q)));
+            if (q && !byCode) {
+                // Names that start with the search come first: "ind" → India before British Indian Ocean Territory
+                const starts = (c) => (c.name.toLowerCase().startsWith(q) || c.value.toLowerCase() === q ? 0 : 1);
+                shown.sort((x, y) => starts(x) - starts(y));
+            }
             list.replaceChildren(...shown.map((c, j) => {
                 const li = make('li', 'country-picker__option', { role: 'option', id: `${listId}-${c.value}`, 'aria-selected': String(c.value === select.value) });
                 const f = make('span', 'country-picker__flag', { 'aria-hidden': 'true' }); f.textContent = c.flag;

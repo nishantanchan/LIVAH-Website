@@ -55,10 +55,13 @@ final class EnquiryService
         }
 
         $v = Validator::make($_POST, $rules, ['project_type' => 'Project type']);
-        $country = is_string($_POST['phone_country'] ?? null) ? $_POST['phone_country'] : Countries::DEFAULT;
+        $country = is_string($_POST['phone_country'] ?? null) ? $_POST['phone_country'] : '';
+        $phone = trim((string) ($v->validated()['phone'] ?? ''));
         $errors = $v->errors();
-        if (!isset(Countries::LIST[$country])) {
-            $errors['phone'] = 'Please choose a valid country code.';
+        if ($country !== '' && !isset(Countries::LIST[$country])) {
+            $errors['phone'] = 'Please choose a valid country.';
+        } elseif ($phone !== '' && $country === '' && !str_starts_with($phone, '+')) {
+            $errors['phone'] = 'Please select the country for your phone number.';
         }
         if ($errors) {
             Response::withErrors($errors);
@@ -76,7 +79,7 @@ final class EnquiryService
     /** "+91 98765 43210". A number typed with its own +code is kept as it is. */
     private static function internationalPhone(string $country, string $number): string
     {
-        if ($number === '' || str_starts_with($number, '+')) {
+        if ($number === '' || $country === '' || str_starts_with($number, '+')) {
             return $number;
         }
         return Countries::dial($country) . ' ' . $number;

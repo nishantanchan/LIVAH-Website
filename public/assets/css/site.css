@@ -781,3 +781,4 @@ html.lenis-smooth { scroll-behavior: auto; }
     .country-picker__panel { width: calc(100vw - 3rem); max-width: 24rem; }
     .country-picker__list { max-height: 14rem; }
 }
+.country-picker__button.is-empty { color: var(--muted); font-size: .88rem; }

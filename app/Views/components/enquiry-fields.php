@@ -16,6 +16,12 @@
     'rows'     => 5,
     'attrs'    => ['maxlength' => 5000] + (!empty($messageRequired) ? ['minlength' => 10] : []),
 ]); ?>
+<div class="field field--consent">
+    <label class="checkbox">
+        <input type="checkbox" name="marketing_consent" value="1"<?= old('marketing_consent') ? ' checked' : '' ?>>
+        <span>Send me occasional news, new products and offers from LIVAH. You can unsubscribe at any time.</span>
+    </label>
+</div>
 <div class="hp" aria-hidden="true">
     <label for="f-website">Leave this field empty</label>
     <input id="f-website" type="text" name="website" tabindex="-1" autocomplete="off">

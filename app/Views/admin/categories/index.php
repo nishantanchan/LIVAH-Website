@@ -1,6 +1,9 @@
 <div class="toolbar">
     <p class="muted">Top-level categories are the collections on the homepage. Add sub-categories (e.g. “Waste bins”) under them.</p>
-    <a class="btn btn--primary" href="<?= e(url('admin/categories/create')) ?>"><?php component('icon', ['name' => 'plus']); ?> New category</a>
+    <div class="btn-row">
+        <a class="btn btn--outline" href="<?= e(url('admin/arrange')) ?>"><?php component('icon', ['name' => 'sort']); ?> Change order</a>
+        <a class="btn btn--primary" href="<?= e(url('admin/categories/create')) ?>"><?php component('icon', ['name' => 'plus']); ?> New category</a>
+    </div>
 </div>
 <div class="panel">
     <?php if ($categories): ?>

@@ -8,8 +8,10 @@ $newCount = Enquiry::countByStatus('new');
 $menu = [
     ['/admin', 'Dashboard', 'home'],
     ['/admin/enquiries', 'Enquiries', 'inbox'],
+    ['/admin/email', 'Email', 'mail'],
     ['/admin/products', 'Products', 'box'],
     ['/admin/categories', 'Categories', 'grid'],
+    ['/admin/arrange', 'Arrange order', 'sort'],
     ['/admin/content', 'Website content', 'edit'],
     ['/admin/settings', 'Contact & settings', 'settings'],
 ];

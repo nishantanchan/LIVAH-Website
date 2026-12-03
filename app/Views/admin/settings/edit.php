@@ -5,7 +5,7 @@ $types = ['contact_email' => 'email', 'notify_email' => 'email', 'contact_phone'
 <form class="panel form" action="<?= e(url('admin/settings')) ?>" method="post">
     <?= csrf_field() ?>
     <div class="panel__head"><h2>Contact details</h2></div>
-    <p class="muted">Shown in the footer, on the Contact page and in the floating contact button. Leave a field empty to hide it. Page texts and photos are edited under <a href="<?= e(url('admin/content')) ?>">Website content</a>.</p>
+    <p class="muted">Shown in the footer, on the Contact page and in the floating contact button. Leave a field empty to hide it. Page texts and photos are edited under <a href="<?= e(url('admin/content')) ?>">Website content</a>; who receives the enquiry emails is set under <a href="<?= e(url('admin/email/automatic')) ?>">Email → Automatic emails</a>.</p>
     <div class="form-grid">
         <?php foreach ($fields as $key => $label): ?>
             <?php component('field', [

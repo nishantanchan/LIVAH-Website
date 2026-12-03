@@ -99,6 +99,16 @@ final class Product extends Model
         return ['rows' => $rows, 'page' => $page, 'pages' => $pages, 'total' => $total];
     }
 
+    /** Every product filed directly in a category (hidden ones too), in website order, for the admin "Arrange order" page. */
+    public static function forArranging(int $categoryId): array
+    {
+        return Database::all(
+            'SELECT p.id, p.name, p.sku, p.is_active, ' . self::COVER_SQL . ' AS cover
+             FROM products p WHERE p.category_id = ? ORDER BY p.sort_order, p.name',
+            [$categoryId]
+        );
+    }
+
     public static function images(int $productId): array
     {
         return Database::all('SELECT * FROM product_images WHERE product_id = ? ORDER BY sort_order, id', [$productId]);

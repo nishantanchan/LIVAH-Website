@@ -11,7 +11,7 @@
             <div class="intro-curtain__content">
                 <div class="intro-curtain__mark">
                     <svg class="intro-curtain__ring" viewBox="0 0 200 200" focusable="false"><circle cx="100" cy="100" r="98"/></svg>
-                    <span class="intro-curtain__logo"><img src="<?= e(asset('img/logo.webp')) ?>" alt="" width="519" height="607"></span>
+                    <span class="intro-curtain__logo"><img src="<?= e(asset('img/logo-header.webp')) ?>" alt="" width="599" height="643"></span>
                 </div>
                 <span class="intro-curtain__line"></span>
                 <span class="intro-curtain__tag"><?= e(content('intro_tagline')) ?></span>

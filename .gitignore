@@ -5,3 +5,7 @@
 !/public/uploads/.htaccess
 !/public/uploads/.gitkeep
 .DS_Store
+
+# Server-only secret key and local test emails
+storage/keys/
+storage/logs/mail/

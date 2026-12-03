@@ -13,7 +13,7 @@ $basketCount = EnquiryBasket::count();
 <header class="site-header" data-header>
     <div class="container site-header__inner">
         <a class="brand" href="<?= e(url('/')) ?>" aria-label="LIVAH Hospitality Solutions, home">
-            <img class="brand__logo" src="<?= e(asset('img/logo.webp')) ?>" alt="LIVAH" width="519" height="607">
+            <img class="brand__logo" src="<?= e(asset('img/logo-header.webp')) ?>" alt="LIVAH" width="599" height="643">
         </a>
 
         <nav class="site-nav" id="site-nav" aria-label="Main" data-nav data-lenis-prevent>

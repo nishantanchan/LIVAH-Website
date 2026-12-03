@@ -15,7 +15,6 @@ final class SettingsController extends Controller
 {
     private const RULES = [
         'contact_email'   => 'email|max:190',
-        'notify_email'    => 'email|max:190',
         'contact_phone'   => 'phone|max:25',
         'whatsapp_number' => 'digits|max:15',
         'contact_address' => 'max:300',

@@ -40,6 +40,9 @@ final class Uploader
      */
     public static function image(array $file, string $folder): string
     {
+        if (in_array($file['error'], [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) {
+            throw new \RuntimeException('This image is too large for the server. Please use a smaller file.');
+        }
         if ($file['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($file['tmp_name'])) {
             throw new \RuntimeException('The image could not be uploaded. Please try again.');
         }
@@ -59,12 +62,81 @@ final class Uploader
             throw new \RuntimeException('Upload folder is not writable.');
         }
 
-        $name = bin2hex(random_bytes(16)) . '.' . self::TYPES[$mime];
+        $base = bin2hex(random_bytes(16));
+
+        // Preferred: a resized WebP copy (fast to load, and camera metadata such as GPS location is dropped).
+        $maxWidth = $folder === 'site' ? 2400 : 1600;
+        if (self::saveOptimised($file['tmp_name'], $mime, "$dir/$base.webp", $maxWidth)) {
+            @chmod("$dir/$base.webp", 0644);
+            return "$folder/$base.webp";
+        }
+
+        // Fallback when the server cannot convert images: keep the original file.
+        $name = $base . '.' . self::TYPES[$mime];
         if (!move_uploaded_file($file['tmp_name'], "$dir/$name")) {
             throw new \RuntimeException('The image could not be saved.');
         }
         @chmod("$dir/$name", 0644);
         return "$folder/$name";
+    }
+
+    /** Re-encode an image as WebP, at most $maxWidth px wide, respecting the photo's rotation. False if not possible. */
+    private static function saveOptimised(string $source, string $mime, string $target, int $maxWidth): bool
+    {
+        if (!function_exists('imagewebp') || !function_exists('imagecreatetruecolor')) {
+            return false;
+        }
+        $size = @getimagesize($source);
+        // Very large images would need too much memory to process; keep those as they are.
+        if (!$size || $size[0] * $size[1] > 40_000_000) {
+            return false;
+        }
+
+        $image = match ($mime) {
+            'image/jpeg' => @imagecreatefromjpeg($source),
+            'image/png'  => @imagecreatefrompng($source),
+            'image/webp' => @imagecreatefromwebp($source),
+            default      => false,
+        };
+        if (!$image) {
+            return false;
+        }
+
+        // Phone photos are often stored sideways with an "orientation" flag; apply it so they show upright.
+        if ($mime === 'image/jpeg' && function_exists('exif_read_data')) {
+            $orientation = (int) (@exif_read_data($source)['Orientation'] ?? 1);
+            $rotated = match ($orientation) {
+                3 => imagerotate($image, 180, 0),
+                6 => imagerotate($image, -90, 0),
+                8 => imagerotate($image, 90, 0),
+                default => null,
+            };
+            if ($rotated) {
+                $image = $rotated;
+            }
+        }
+
+        $width = imagesx($image);
+        $height = imagesy($image);
+        if ($width > $maxWidth) {
+            $newHeight = (int) round($height * $maxWidth / $width);
+            $resized = imagecreatetruecolor($maxWidth, $newHeight);
+            imagealphablending($resized, false);
+            imagesavealpha($resized, true);
+            imagecopyresampled($resized, $image, 0, 0, 0, 0, $maxWidth, $newHeight, $width, $height);
+            $image = $resized;
+        } else {
+            imagepalettetotruecolor($image);
+            imagealphablending($image, false);
+            imagesavealpha($image, true);
+        }
+
+        $ok = @imagewebp($image, $target, 80);
+        if (!$ok || !is_file($target) || filesize($target) === 0) {
+            @unlink($target);
+            return false;
+        }
+        return true;
     }
 
     /** Delete a previously uploaded file, refusing anything outside the uploads folder. */

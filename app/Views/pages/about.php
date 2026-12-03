@@ -10,7 +10,7 @@ component('page-header', [
 <section class="section section--flush-top">
     <div class="container split">
         <div class="split__media">
-            <?php component('image-stack', ['images' => $aboutImages, 'badge' => content('about_badge')]); ?>
+            <?php component('image-stack', ['images' => $aboutImages]); ?>
         </div>
         <div class="split__body prose" data-reveal>
             <h2 class="section-heading__title"><?= rich(content('about_story_title')) ?></h2>

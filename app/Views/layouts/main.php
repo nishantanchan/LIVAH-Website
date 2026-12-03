@@ -24,6 +24,7 @@
         <?= $content ?>
     </main>
     <?php component('footer'); ?>
+    <?php component('contact-fab'); ?>
     <?php foreach (['vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js', 'vendor/SplitText.min.js', 'vendor/lenis.min.js', 'js/motion.js', 'js/site.js'] as $script): ?>
         <script src="<?= e(asset($script)) ?>" defer></script>
     <?php endforeach; ?>

@@ -18,6 +18,7 @@ $metaDescription = !empty($description) ? $description : content('seo_descriptio
 <meta property="og:image" content="<?= e($ogImage ?? absolute_url('assets/img/logo.webp')) ?>">
 <link rel="canonical" href="<?= e(absolute_url(current_path())) ?>">
 <link rel="icon" type="image/png" href="<?= e(asset('img/favicon.png')) ?>">
+<?php if (!empty($heroImages[0])): ?><link rel="preload" as="image" href="<?= e(upload_url($heroImages[0])) ?>" fetchpriority="high"><?php endif; ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Jost:wght@300;400;500;600&display=swap">

@@ -11,7 +11,7 @@ $open = false;
 </nav>
 
 <div class="toolbar">
-    <p class="muted">Edit the wording and photos, then click <strong>Save</strong>; changes go live immediately. Put <strong>*stars*</strong> around words to show them in gold italics. Empty a text box to go back to the original wording.</p>
+    <p class="muted">Edit the wording and photos, then click <strong>Save</strong>; changes go live immediately. Put <strong>*stars*</strong> around words to show them in gold italics. Empty a text box to go back to the original wording.<br>The <strong>email, phone, WhatsApp and address</strong> are under <a href="<?= e(url('admin/settings')) ?>">Contact &amp; settings</a>.</p>
     <a class="btn btn--outline" href="<?= e(url($previews[$page] ?? '/')) ?>" target="_blank" rel="noopener">View page <?php component('icon', ['name' => 'external']); ?></a>
 </div>
 

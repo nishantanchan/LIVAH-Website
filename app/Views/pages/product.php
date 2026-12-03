@@ -59,10 +59,10 @@ $minQty = max(1, (int) $product['min_quantity']);
                     <span class="field__label">Quantity<?= $minQty > 1 ? ' (minimum ' . $minQty . ')' : '' ?></span>
                     <?php component('qty-input', ['name' => 'quantity', 'value' => $minQty, 'min' => $minQty]); ?>
                 </div>
-                <button class="btn btn--primary btn--block" type="submit"><?php component('icon', ['name' => 'bag']); ?> Add to enquiry</button>
+                <button class="btn btn--primary btn--block" type="submit"><?php component('icon', ['name' => 'cart']); ?> Add to cart</button>
             </form>
             <a class="btn btn--outline btn--block" href="<?= e(url('customize', ['product' => $product['slug']])) ?>"><?php component('icon', ['name' => 'edit']); ?> Customise this product</a>
-            <p class="product__note">No online payment. Add products to your enquiry and our team will reply with pricing and lead times.</p>
+            <p class="product__note">No online payment. Add products to your cart and send it as an enquiry; our team will reply with pricing and lead times.</p>
 
             <?php if ($product['description'] || $specs): ?>
                 <div class="product__details">

@@ -43,7 +43,7 @@ $collections = array_slice(Category::topLevel(), 0, 6);
             <ul class="site-footer__links">
                 <li><a href="<?= e(url('about')) ?>">About us</a></li>
                 <li><a href="<?= e(url('customize')) ?>">Bespoke products</a></li>
-                <li><a href="<?= e(url('enquiry')) ?>">Your enquiry</a></li>
+                <li><a href="<?= e(url('enquiry')) ?>">Your cart</a></li>
                 <li><a href="<?= e(url('contact')) ?>">Contact</a></li>
             </ul>
         </nav>
@@ -56,7 +56,7 @@ $collections = array_slice(Category::topLevel(), 0, 6);
                 <?php if ($whatsapp): ?><li><?php component('icon', ['name' => 'whatsapp']); ?><a href="https://wa.me/<?= e($whatsapp) ?>" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></li><?php endif; ?>
                 <?php if ($address): ?><li><?php component('icon', ['name' => 'pin']); ?><span><?= nl2br(e($address)) ?></span></li><?php endif; ?>
                 <li><?php component('icon', ['name' => 'edit']); ?><a href="<?= e(url('customize')) ?>">Request a custom product</a></li>
-                <li><?php component('icon', ['name' => 'bag']); ?><a href="<?= e(url('enquiry')) ?>">Send an enquiry list</a></li>
+                <li><?php component('icon', ['name' => 'cart']); ?><a href="<?= e(url('enquiry')) ?>">View your cart</a></li>
             </ul>
         </div>
     </div>

@@ -18,10 +18,12 @@
     const belowFold = (el) => el.getBoundingClientRect().top > window.innerHeight * 0.9;
     const onEnter = (trigger, start = 'top 86%') => ({ trigger, start, once: true });
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    // Older or low-power machines: keep native scrolling and skip the heavier scroll effects.
+    const lowPower = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
 
     /* 1. Smooth scrolling, driven by GSAP's clock so ScrollTrigger stays in sync */
-    if (Lenis) {
-        const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1 });
+    if (Lenis && !lowPower) {
+        const lenis = new Lenis({ lerp: 0.14, wheelMultiplier: 1 });
         lenis.on('scroll', ScrollTrigger.update);
         gsap.ticker.add((time) => lenis.raf(time * 1000));
         gsap.ticker.lagSmoothing(0);
@@ -101,11 +103,10 @@
 
     /* 7. Hero: the photo drifts and the text lifts away as you scroll past */
     const hero = $('.hero');
-    if (hero) {
+    if (hero && finePointer && !lowPower) {
         const scrub = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
-        gsap.to('.hero__media', { yPercent: 16, ease: 'none', scrollTrigger: scrub });
-        gsap.to('.hero__inner', { yPercent: -22, autoAlpha: 0, ease: 'none', scrollTrigger: { ...scrub, end: '75% top' } });
-        gsap.to('.hero__frame', { scale: 0.92, ease: 'none', scrollTrigger: scrub });
+        gsap.to('.hero__media', { yPercent: 12, ease: 'none', force3D: true, scrollTrigger: scrub });
+        gsap.to('.hero__inner', { yPercent: -18, autoAlpha: 0, ease: 'none', force3D: true, scrollTrigger: { ...scrub, end: '75% top' } });
     }
 
     /* 8. Depth: photos move at slightly different speeds to the page */
@@ -114,7 +115,6 @@
     }));
     drift('.image-stack__main img', { yPercent: -7, scale: 1.16 }, { yPercent: 7, scale: 1.16 });
     drift('.image-stack__second', { y: 70 }, { y: -50 });
-    drift('.spin-badge', { y: 40 }, { y: -60 });
     drift('.cta-band__bg', { yPercent: -10 }, { yPercent: 10 });
     drift('.page-header__mark', { yPercent: -50, rotation: -8 }, { yPercent: -10, rotation: 8 }, 'top top');
 

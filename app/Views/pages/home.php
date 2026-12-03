@@ -13,7 +13,7 @@ $bespokeImages = array_values(array_filter([setting('home_bespoke_image_1'), set
         <div class="hero__media">
             <?php foreach ($heroImages as $i => $image): ?>
                 <div class="hero__slide<?= $i === 0 ? ' is-active' : '' ?>" data-hero-slide>
-                    <img class="hero__bg" src="<?= e(upload_url($image)) ?>" alt=""<?= $i === 0 ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"' ?>>
+                    <img class="hero__bg" src="<?= e(upload_url($image)) ?>" alt=""<?= $i === 0 ? ' fetchpriority="high"' : ' fetchpriority="low" decoding="async"' ?>>
                 </div>
             <?php endforeach; ?>
         </div>
@@ -32,7 +32,7 @@ $bespokeImages = array_values(array_filter([setting('home_bespoke_image_1'), set
     </div>
 </section>
 
-<?php component('marquee', ['items' => content_lines('home_marquee')]); ?>
+<?php component('marquee', ['items' => content_pairs('home_marquee')]); ?>
 
 <section class="section intro" id="intro">
     <div class="container intro__inner">

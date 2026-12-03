@@ -2,6 +2,9 @@
 /** Inline SVG icon. Props: name, class (optional). Icons are decorative (aria-hidden). */
 $paths = [
     'search'   => '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    'cart'     => '<path d="M3 4h2.4l2.3 11.2a1 1 0 0 0 1 .8h9.4a1 1 0 0 0 1-.8L20.5 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/>',
+    'chat'     => '<path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>',
+    'up'       => '<path d="M12 19V5M6 11l6-6 6 6"/>',
     'bag'      => '<path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
     'menu'     => '<path d="M4 7h16M4 12h16M4 17h16"/>',
     'close'    => '<path d="M6 6l12 12M18 6 6 18"/>',

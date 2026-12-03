@@ -26,7 +26,7 @@ final class SettingsController extends Controller
     public function edit(): void
     {
         $this->view('admin/settings/edit', [
-            'title'    => 'Settings',
+            'title'    => 'Contact & settings',
             'fields'   => Setting::FIELDS,
             'settings' => Setting::all(),
         ], 'admin');

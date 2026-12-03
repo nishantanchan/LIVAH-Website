@@ -30,8 +30,8 @@ $basketCount = EnquiryBasket::count();
         </nav>
 
         <div class="site-header__actions">
-            <a class="icon-btn" href="<?= e(url('enquiry')) ?>" aria-label="Enquiry list, <?= $basketCount ?> item<?= $basketCount === 1 ? '' : 's' ?>">
-                <?php component('icon', ['name' => 'bag']); ?>
+            <a class="icon-btn" href="<?= e(url('enquiry')) ?>" aria-label="Cart, <?= $basketCount ?> item<?= $basketCount === 1 ? '' : 's' ?>">
+                <?php component('icon', ['name' => 'cart']); ?>
                 <?php if ($basketCount > 0): ?><span class="icon-btn__badge"><?= $basketCount ?></span><?php endif; ?>
             </a>
             <button class="icon-btn nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu" data-nav-toggle>

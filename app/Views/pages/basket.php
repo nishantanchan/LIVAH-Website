@@ -1,14 +1,14 @@
 <?php component('page-header', [
     'eyebrow' => 'Request a quotation',
-    'title'   => 'Your enquiry',
-    'intro'   => 'Review the products and quantities, add your details and send. Our team will reply by email with pricing and lead times.',
-    'crumbs'  => ['Your enquiry' => null],
+    'title'   => 'Your cart',
+    'intro'   => 'Review the products and quantities, add your details and send your enquiry. There is no online payment: our team will reply by email with pricing and lead times.',
+    'crumbs'  => ['Your cart' => null],
 ]); ?>
 <section class="section section--flush-top">
     <div class="container">
         <?php if (!$lines): ?>
             <?php component('empty-state', [
-                'title'  => 'Your enquiry list is empty',
+                'title'  => 'Your cart is empty',
                 'text'   => 'Browse our collections and add the products you are interested in.',
                 'action' => ['Browse collections', 'collections'],
             ]); ?>

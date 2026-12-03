@@ -11,7 +11,7 @@ $menu = [
     ['/admin/products', 'Products', 'box'],
     ['/admin/categories', 'Categories', 'grid'],
     ['/admin/content', 'Website content', 'edit'],
-    ['/admin/settings', 'Settings', 'settings'],
+    ['/admin/settings', 'Contact & settings', 'settings'],
 ];
 $path = current_path();
 ?>

@@ -27,7 +27,7 @@ final class SiteContent
             'hero_image_2'           => ['Slideshow photo 2', 'image', ''],
             'hero_image_3'           => ['Slideshow photo 3', 'image', ''],
             'hero_image_4'           => ['Slideshow photo 4', 'image', ''],
-            'home_marquee'           => ['Scrolling words band', 'lines', "Guest rooms\nBanqueting\nFood & beverage\nSpa & wellness\nPool & outdoor\nBespoke FF&E\nSignage\nEco-friendly", 'One word or phrase per line.'],
+            'home_marquee'           => ['Scrolling words band', 'pairs', "Guest rooms | guest-room-products\nBanqueting | banqueting-and-meeting-rooms\nFood & beverage | food-and-beverage\nSpa & wellness | spa-and-fitness\nPool & outdoor | pool-amenities\nBespoke FF&E | customize\nSignage | signage\nEco-friendly | eco-friendly-products", 'One per line: word | where it opens. After the | put a collection’s web address name (e.g. guest-room-products, see Categories) or "customize" for the Bespoke page. Without it, the word opens a product search.'],
 
             '_intro'                 => ['Welcome section', 'heading'],
             'home_intro_eyebrow'     => ['Small heading', 'text', 'Welcome to LIVAH'],
@@ -80,7 +80,6 @@ final class SiteContent
             'about_highlights'       => ['Highlights', 'pairs', "FF&E | Furniture, fixtures & equipment\nOS&E | Operating supplies & equipment", 'One per line: short title | description.'],
             'about_image_1'          => ['Large photo', 'image', '', 'Empty: collection photos are used.'],
             'about_image_2'          => ['Small photo', 'image', ''],
-            'about_badge'            => ['Rotating badge text', 'text', 'FF&E · OS&E · Project delivery · '],
             '_about_sections'        => ['Section headings', 'heading'],
             'about_sectors_eyebrow'  => ['Sectors: small heading', 'text', 'Who we serve'],
             'about_sectors_title'    => ['Sectors: title', 'text', 'Our *sectors*'],
@@ -129,10 +128,16 @@ final class SiteContent
             'thanks_text'            => ['Thank-you page: text', 'textarea', 'Your enquiry has been sent to the LIVAH team. We will reply to your email shortly — usually within one business day.'],
         ]],
 
-        'footer' => ['Footer & search engines', [
+        'footer' => ['Footer, contact button & SEO', [
+            '_footer'                => ['Footer', 'heading'],
             'footer_lead'            => ['Footer text', 'textarea', 'Sourcing, customising and delivering *FF&E* and *OS&E* for hotels, resorts and restaurants.'],
             'footer_button'          => ['Footer button', 'text', 'Start a project'],
             'footer_tagline'         => ['Bottom line', 'text', 'FF&E · OS&E · Bespoke'],
+            '_fab'                   => ['Floating contact button (bottom-right on every page)', 'heading'],
+            'fab_title'              => ['Welcome card: title', 'text', 'Welcome to *LIVAH*'],
+            'fab_text'               => ['Welcome card: text', 'textarea', 'Planning a new property or refurbishment? Tell us what you need and our team will reply within one business day.'],
+            'fab_button'             => ['Welcome card: main button', 'text', 'Send an enquiry'],
+            '_footer_other'          => ['Other', 'heading'],
             'intro_tagline'          => ['Text under the logo in the opening animation', 'text', 'Hospitality Solutions'],
             'seo_description'        => ['Google description (pages without their own)', 'textarea', 'LIVAH Hospitality Solutions LLP sources, customises and delivers FF&E and OS&E for hotels, resorts and restaurants.', 'Shown in Google results and link previews. About 150 characters.'],
         ]],

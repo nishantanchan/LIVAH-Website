@@ -34,13 +34,23 @@
     const slides = [...document.querySelectorAll('[data-hero-slide]')];
     if (slides.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         let currentSlide = 0;
+        // Resolve once a slide's photo is downloaded and decoded, so the crossfade never shows a half-loaded image.
+        const ready = (slide) => {
+            const img = slide.querySelector('img');
+            const loaded = img.complete ? Promise.resolve() : new Promise((r) => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); });
+            return loaded.then(() => (img.decode ? img.decode() : null)).catch(() => {});
+        };
         const next = () => {
-            if (!document.hidden) {
-                slides[currentSlide].classList.remove('is-active');
-                currentSlide = (currentSlide + 1) % slides.length;
-                slides[currentSlide].classList.add('is-active');
-            }
-            setTimeout(next, 10000);
+            const upcoming = (currentSlide + 1) % slides.length;
+            const swap = () => {
+                if (!document.hidden) {
+                    slides[currentSlide].classList.remove('is-active');
+                    currentSlide = upcoming;
+                    slides[currentSlide].classList.add('is-active');
+                }
+                setTimeout(next, 10000);
+            };
+            ready(slides[upcoming]).then(() => requestAnimationFrame(swap));
         };
         setTimeout(next, 13000); // the first photo also covers the ~3 s logo intro
     }
@@ -58,6 +68,41 @@
             });
         });
     });
+
+    /* Floating contact button: opens a small welcome card; shows itself once per visit after a few seconds */
+    const fab = document.querySelector('[data-contact-fab]');
+    if (fab) {
+        const card = fab.querySelector('.contact-fab__card');
+        const toggleBtn = fab.querySelector('[data-contact-fab-toggle]');
+        const topLink = fab.querySelector('[data-back-to-top]');
+        const setCard = (open) => {
+            card.hidden = !open;
+            fab.classList.toggle('is-open', open);
+            toggleBtn.setAttribute('aria-expanded', String(open));
+            toggleBtn.setAttribute('aria-label', open ? 'Close contact options' : 'Contact us');
+            if (!open) { try { sessionStorage.setItem('livah-fab-seen', '1'); } catch (e) { /* private mode */ } }
+        };
+        toggleBtn.addEventListener('click', () => setCard(card.hidden));
+        fab.querySelector('[data-contact-fab-close]').addEventListener('click', () => { setCard(false); toggleBtn.focus(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !card.hidden) { setCard(false); toggleBtn.focus(); } });
+        document.addEventListener('click', (e) => { if (!card.hidden && !fab.contains(e.target)) setCard(false); });
+
+        let seen = false;
+        try { seen = sessionStorage.getItem('livah-fab-seen') === '1'; } catch (e) { /* private mode */ }
+        // Opens by itself once per visit on larger screens only; on phones it would cover the page.
+        if (!seen && window.matchMedia('(min-width: 960px)').matches && !document.querySelector('form.card, .basket')) {
+            setTimeout(() => { if (card.hidden && !body.classList.contains('nav-open')) setCard(true); }, 7000);
+        }
+
+        const onFabScroll = () => fab.classList.toggle('show-top', window.scrollY > window.innerHeight * 0.8);
+        onFabScroll();
+        window.addEventListener('scroll', onFabScroll, { passive: true });
+        topLink.addEventListener('click', (e) => {
+            if (document.documentElement.classList.contains('lenis')) return; // motion.js scrolls smoothly with Lenis
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        });
+    }
 
     /* Phone fields: turn the plain country-code <select> into a searchable list (flag, country, +code) */
     document.querySelectorAll('[data-country-select]').forEach((select, n) => {

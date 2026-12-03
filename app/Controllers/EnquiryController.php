@@ -15,7 +15,7 @@ final class EnquiryController extends Controller
     public function basket(): void
     {
         $this->view('pages/basket', [
-            'title'        => 'Your enquiry',
+            'title'        => 'Your cart',
             'lines'        => EnquiryBasket::lines(),
             'projectTypes' => EnquiryService::PROJECT_TYPES,
         ]);
@@ -29,7 +29,7 @@ final class EnquiryController extends Controller
         }
         $product = reset($product);
         EnquiryBasket::add((int) $product['id'], max((int) $product['min_quantity'], $this->postInt('quantity', 1)));
-        Session::flash('success', '“' . $product['name'] . '” was added to your enquiry.');
+        Session::flash('success', '“' . $product['name'] . '” was added to your cart.');
         Response::back('enquiry');
     }
 
@@ -51,7 +51,7 @@ final class EnquiryController extends Controller
         $this->applyQuantities();
         $lines = EnquiryBasket::lines();
         if (!$lines) {
-            Session::flash('error', 'Your enquiry list is empty.');
+            Session::flash('error', 'Your cart is empty.');
             Response::redirect('enquiry');
         }
 

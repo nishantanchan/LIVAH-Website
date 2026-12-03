@@ -11,7 +11,10 @@
         </select>
         <button class="btn btn--outline" type="submit">Filter</button>
     </form>
-    <a class="btn btn--primary" href="<?= e(url('admin/products/create')) ?>"><?php component('icon', ['name' => 'plus']); ?> New product</a>
+    <div class="btn-row">
+        <a class="btn btn--outline" href="<?= e(url('admin/arrange', array_filter(['type' => 'products', 'id' => $categoryId]))) ?>"><?php component('icon', ['name' => 'sort']); ?> Change order</a>
+        <a class="btn btn--primary" href="<?= e(url('admin/products/create')) ?>"><?php component('icon', ['name' => 'plus']); ?> New product</a>
+    </div>
 </div>
 
 <div class="panel">

@@ -3,18 +3,17 @@ declare(strict_types=1);
 
 namespace App\Services;
 
-use App\Core\Mailer;
+use App\Core\Database;
 use App\Core\RateLimiter;
 use App\Core\Response;
 use App\Core\Validator;
-use App\Core\View;
 use App\Models\Enquiry;
+use App\Support\EmailSchema;
 use App\Support\Countries;
 
 /**
  * One place that handles every customer form (product enquiry, customisation, contact):
- * spam checks, validation, saving and the notification email to the LIVAH team.
- * The team replies from Outlook; the email's Reply-To is the customer.
+ * spam checks, validation, saving and the automatic emails (see EmailService).
  */
 final class EnquiryService
 {
@@ -67,12 +66,28 @@ final class EnquiryService
             Response::withErrors($errors);
         }
 
+        // The same person pressing "Send" twice: keep the first enquiry only.
+        $duplicate = Database::value(
+            'SELECT id FROM enquiries WHERE email = ? AND type = ? AND COALESCE(message, \'\') = ? AND created_at > NOW() - INTERVAL 2 MINUTE LIMIT 1',
+            [$v->validated()['email'], $type, (string) ($v->validated()['message'] ?? '')]
+        );
+        if ($duplicate) {
+            return (int) $duplicate;
+        }
+
         RateLimiter::hit(self::RATE_BUCKET);
         $data = $v->validated() + ['type' => $type];
         $data['phone'] = self::internationalPhone($country, $data['phone']);
+        $data['marketing_consent'] = empty($_POST['marketing_consent']) ? 0 : 1;
+        try {
+            EmailSchema::ensure(); // adds the marketing_consent column on first use
+        } catch (\Throwable $e) {
+            error_log('Email tables could not be prepared: ' . $e->getMessage());
+            unset($data['marketing_consent']); // still save the enquiry
+        }
         $id = Enquiry::store($data, $items);
 
-        self::notify($id, $data, $items);
+        EmailService::enquiryReceived($id, $data, $items);
         return $id;
     }
 
@@ -83,13 +98,5 @@ final class EnquiryService
             return $number;
         }
         return Countries::dial($country) . ' ' . $number;
-    }
-
-    private static function notify(int $id, array $data, array $items): void
-    {
-        $to = setting('notify_email', setting('contact_email', (string) config('mail.from_address')));
-        $subject = sprintf('%s #%d from %s', Enquiry::TYPES[$data['type']], $id, $data['name']);
-        $html = View::capture('emails/enquiry', ['id' => $id, 'enquiry' => $data, 'items' => $items]);
-        Mailer::send($to, $subject, $html, $data['email'], $data['name']);
     }
 }

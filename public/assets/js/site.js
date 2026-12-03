@@ -69,40 +69,52 @@
         });
     });
 
-    /* Floating contact button: opens a small welcome card; shows itself once per visit after a few seconds */
+    /* Floating contact button: a small welcome card that is open whenever a page loads */
     const fab = document.querySelector('[data-contact-fab]');
     if (fab) {
         const card = fab.querySelector('.contact-fab__card');
         const toggleBtn = fab.querySelector('[data-contact-fab-toggle]');
-        const topLink = fab.querySelector('[data-back-to-top]');
         const setCard = (open) => {
             card.hidden = !open;
             fab.classList.toggle('is-open', open);
             toggleBtn.setAttribute('aria-expanded', String(open));
             toggleBtn.setAttribute('aria-label', open ? 'Close contact options' : 'Contact us');
-            if (!open) { try { sessionStorage.setItem('livah-fab-seen', '1'); } catch (e) { /* private mode */ } }
         };
         toggleBtn.addEventListener('click', () => setCard(card.hidden));
         fab.querySelector('[data-contact-fab-close]').addEventListener('click', () => { setCard(false); toggleBtn.focus(); });
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !card.hidden) { setCard(false); toggleBtn.focus(); } });
         document.addEventListener('click', (e) => { if (!card.hidden && !fab.contains(e.target)) setCard(false); });
 
-        let seen = false;
-        try { seen = sessionStorage.getItem('livah-fab-seen') === '1'; } catch (e) { /* private mode */ }
-        // Opens by itself once per visit on larger screens only; on phones it would cover the page.
-        if (!seen && window.matchMedia('(min-width: 960px)').matches && !document.querySelector('form.card, .basket')) {
-            setTimeout(() => { if (card.hidden && !body.classList.contains('nav-open')) setCard(true); }, 7000);
-        }
-
-        const onFabScroll = () => fab.classList.toggle('show-top', window.scrollY > window.innerHeight * 0.8);
-        onFabScroll();
-        window.addEventListener('scroll', onFabScroll, { passive: true });
-        topLink.addEventListener('click', (e) => {
-            if (document.documentElement.classList.contains('lenis')) return; // motion.js scrolls smoothly with Lenis
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-        });
+        // Shown open on every page load; visitors can close it with the X, Escape or a click elsewhere.
+        setCard(true);
     }
+
+    /* Enquiry forms: one click only. The button locks and says "Sending…" so it can't be pressed twice. */
+    document.querySelectorAll('form').forEach((form) => {
+        if (!form.querySelector('input[name="website"]')) return; // only the enquiry forms have this hidden field
+        form.addEventListener('submit', (e) => {
+            if (form.dataset.sending === '1') { e.preventDefault(); return; }
+            form.dataset.sending = '1';
+            form.querySelectorAll('button[type="submit"]').forEach((btn) => {
+                btn.disabled = true;
+                btn.classList.add('is-sending');
+                btn.setAttribute('aria-busy', 'true');
+                btn.dataset.label = btn.innerHTML;
+                btn.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span>Sending…';
+            });
+        });
+        // Coming back with the browser's Back button: unlock again
+        window.addEventListener('pageshow', (e) => {
+            if (!e.persisted) return;
+            form.dataset.sending = '';
+            form.querySelectorAll('button[type="submit"]').forEach((btn) => {
+                btn.disabled = false;
+                btn.classList.remove('is-sending');
+                btn.removeAttribute('aria-busy');
+                if (btn.dataset.label) btn.innerHTML = btn.dataset.label;
+            });
+        });
+    });
 
     /* Phone fields: turn the plain country-code <select> into a searchable list (flag, country, +code) */
     document.querySelectorAll('[data-country-select]').forEach((select, n) => {

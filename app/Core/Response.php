@@ -23,11 +23,21 @@ final class Response
         self::redirect($fallback);
     }
 
+    /** JSON answer for the admin's background requests. */
+    public static function json(array $data, int $status = 200): never
+    {
+        http_response_code($status);
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store');
+        echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        exit;
+    }
+
     /** Store old input + errors and go back to the form. */
     public static function withErrors(array $errors, string $fallback = '/'): never
     {
         $input = $_POST;
-        unset($input['_token'], $input['password'], $input['password_confirmation'], $input['current_password']);
+        unset($input['_token'], $input['password'], $input['password_confirmation'], $input['current_password'], $input['smtp_password']);
         Session::flash('errors', $errors);
         Session::flash('old', $input);
         Session::flash('error', 'Please correct the highlighted fields.');

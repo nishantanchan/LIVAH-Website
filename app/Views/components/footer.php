@@ -15,7 +15,7 @@ $collections = array_slice(Category::topLevel(), 0, 6);
     <div class="container site-footer__main" data-reveal-stagger>
         <div class="site-footer__intro">
             <a class="site-footer__logo" href="<?= e(url('/')) ?>" aria-label="LIVAH Hospitality Solutions, home">
-                <img src="<?= e(asset('img/logo.webp')) ?>" alt="LIVAH Hospitality Solutions" width="519" height="607" loading="lazy">
+                <img src="<?= e(asset('img/logo.webp')) ?>" alt="LIVAH Hospitality Solutions" width="599" height="643" loading="lazy">
             </a>
             <p class="site-footer__lead"><?= rich(content('footer_lead')) ?></p>
             <a class="btn btn--gold" href="<?= e(url('contact')) ?>"><?= e(content('footer_button')) ?> <?php component('icon', ['name' => 'arrow']); ?></a>

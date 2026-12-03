@@ -9,6 +9,17 @@ define('APP_PATH', BASE_PATH . '/app');
 define('PUBLIC_PATH', BASE_PATH . '/public');
 define('UPLOAD_PATH', PUBLIC_PATH . '/uploads');
 
+// PHPMailer (bundled in app/Lib/PHPMailer, no Composer needed)
+spl_autoload_register(static function (string $class): void {
+    $prefix = 'PHPMailer\\PHPMailer\\';
+    if (strncmp($class, $prefix, strlen($prefix)) === 0) {
+        $file = APP_PATH . '/Lib/PHPMailer/' . substr($class, strlen($prefix)) . '.php';
+        if (is_file($file)) {
+            require $file;
+        }
+    }
+});
+
 spl_autoload_register(static function (string $class): void {
     $prefix = 'App\\';
     if (strncmp($class, $prefix, strlen($prefix)) !== 0) {

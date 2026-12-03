@@ -11,7 +11,6 @@ final class Setting
     /** Keys the admin may edit, with their form labels. */
     public const FIELDS = [
         'contact_email'   => 'Email shown on the website',
-        'notify_email'    => 'Send enquiries to (email; empty = the email above)',
         'contact_phone'   => 'Phone number shown on the website (with country code, e.g. +91 98765 43210)',
         'whatsapp_number' => 'WhatsApp number (digits with country code, e.g. 919876543210)',
         'contact_address' => 'Address',

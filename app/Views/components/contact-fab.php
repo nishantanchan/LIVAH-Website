@@ -1,7 +1,7 @@
 <?php
 /**
- * Floating contact button (bottom-right on every public page) with a small welcome card,
- * plus a "back to top" button that appears after scrolling. Behaviour lives in site.js.
+ * Floating contact button (bottom-right on every public page) with a small welcome card.
+ * Behaviour lives in site.js.
  */
 $email = setting('contact_email');
 $phone = setting('contact_phone');
@@ -25,8 +25,4 @@ $whatsapp = setting('whatsapp_number');
         <?php component('icon', ['name' => 'chat', 'class' => 'contact-fab__open']); ?>
         <?php component('icon', ['name' => 'close', 'class' => 'contact-fab__shut']); ?>
     </button>
-    <a class="contact-fab__top" href="#main" aria-label="Back to top" data-back-to-top>
-        <?php component('icon', ['name' => 'up']); ?>
-        <span>Top</span>
-    </a>
 </div>

@@ -26,6 +26,8 @@ final class Database
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES   => false,
         ]);
+        // Use the site's time zone (config app.timezone) for NOW() and automatic dates, not the server's UTC.
+        self::$pdo->exec("SET time_zone = '" . date('P') . "'");
     }
 
     public static function pdo(): PDO
